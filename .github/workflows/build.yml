@@ -30,7 +30,7 @@ jobs:
           distribution: 'adopt-hotspot'
 
       - name: "Cache Local Maven Repository"
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: ~/.m2/repository
           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
@@ -64,7 +64,7 @@ jobs:
 
       - name: "Cache SonarCloud"
         if: matrix.os == 'ubuntu-latest' && matrix.java == 17 && github.repository == 'castor-software/deptrim'
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: ~/.sonar/cache
           key: ${{ runner.os }}-sonar
